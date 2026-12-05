@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="l"><rect x="0" y="0" width="32" height="64"/></clipPath>
+    <clipPath id="r"><rect x="32" y="0" width="32" height="64"/></clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#fffdf8" stroke="#e2d9c8"/>
+  <text x="32" y="46" text-anchor="middle" clip-path="url(#l)" font-family="Noto Sans Telugu, Telugu Sangam MN, Kohinoor Telugu, Gautami, Nirmala UI, sans-serif" font-weight="600" font-size="40" fill="#a3401f">అ</text>
+  <text x="32" y="48" text-anchor="middle" clip-path="url(#r)" font-family="Helvetica Neue, Arial, sans-serif" font-weight="700" font-size="40" fill="#23201b">A</text>
+  <line x1="32" y1="9" x2="32" y2="55" stroke="#6d665b" stroke-width="1.5" stroke-dasharray="2 3"/>
+</svg>

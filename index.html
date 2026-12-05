@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nannaya Keyboard: Telugu transliteration that keeps your spelling</title>
+<meta name="description" content="A Telugu transliteration keyboard: type Telugu in English letters, get suggestions in your own spelling and the Telugu script for every word. Runs entirely in your browser.">
+<link rel="icon" href="logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">
+  <svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Nannaya Keyboard: half Telugu అ, half Latin A">
+    <defs>
+      <clipPath id="left-half"><rect x="0" y="0" width="32" height="64"/></clipPath>
+      <clipPath id="right-half"><rect x="32" y="0" width="32" height="64"/></clipPath>
+    </defs>
+    <rect width="64" height="64" rx="14" class="logo-bg"/>
+    <text x="32" y="46" text-anchor="middle" clip-path="url(#left-half)" class="logo-te">అ</text>
+    <text x="32" y="48" text-anchor="middle" clip-path="url(#right-half)" class="logo-en">A</text>
+    <line x1="32" y1="9" x2="32" y2="55" class="logo-line"/>
+  </svg>
+  <p class="eyebrow">Nannaya Keyboard · research demo</p>
+  </div>
+  <h1>Telugu transliteration <span class="accent">that keeps your spelling</span></h1>
+  <p class="lede">
+    Type Telugu in English letters. Everyone spells it differently:
+    <code>chala</code>, <code>chaala</code> and <code>chaalaa</code> are all చాలా.
+    This keyboard knows they are one word. It suggests words the way <em>you</em>
+    spell them, shows the Telugu script for each one, and never "corrects"
+    a spelling people really use.
+  </p>
+</header>
+
+<main>
+  <section class="card" aria-labelledby="try-title">
+    <div class="card-head">
+      <h2 id="try-title">Try it</h2>
+      <p id="status" class="status" role="status">Loading vocabulary…</p>
+    </div>
+
+    <div class="examples">
+      <span class="examples-label">No Telugu? Let a writer type for you:</span>
+      <button type="button" class="chip" data-example="a">Writer A <small>writes dh, ee</small></button>
+      <button type="button" class="chip" data-example="b">Writer B <small>writes d, i</small></button>
+      <button type="button" class="chip quiet" id="clear">Clear</button>
+    </div>
+
+    <label class="sr-only" for="compose">Type Telugu in English letters</label>
+    <textarea id="compose" rows="3" spellcheck="false" autocomplete="off" autocapitalize="off"
+      autocorrect="off" placeholder="nenu chala bagunnanu…" disabled></textarea>
+
+    <div id="strip" class="strip" role="listbox" aria-label="Suggestions"></div>
+    <p class="hint">
+      Suggestions start at the second letter. Tap one, or press <kbd>Tab</kbd> for the first one and
+      <kbd>Alt</kbd>+<kbd>1</kbd>–<kbd>3</kbd> for any of them.
+    </p>
+
+    <h3>In Telugu script</h3>
+    <p id="telugu" class="telugu" lang="te" aria-live="polite"></p>
+    <p class="legend">
+      <span class="swatch known"></span> word found by its identity
+      <span class="swatch guess"></span> not in the vocabulary: letter-by-letter guess
+      <span class="swatch slip"></span> looks like a slip: the strip asks "did you mean"
+      <span class="swatch latin"></span> English, kept in Latin
+    </p>
+    <div class="toggles">
+      <label><input type="checkbox" id="opt-style" checked> Learn my spelling as I type</label>
+      <label><input type="checkbox" id="opt-english"> Write English words in Telugu script too</label>
+      <button type="button" class="chip quiet" id="copy">Copy Telugu</button>
+    </div>
+  </section>
+
+  <div class="columns">
+    <section class="card" aria-labelledby="style-title">
+      <h2 id="style-title">Your spelling so far</h2>
+      <p class="sub">Learned from the words you finish and remembered in this browser.
+        <span id="borrowed-note"></span></p>
+      <div id="profile" class="profile"></div>
+      <button type="button" class="chip quiet" id="forget">Forget my spelling</button>
+      <p class="stat"><span id="saved">0%</span> of keystrokes saved
+        <small>(<span id="keys">0</span> keys for <span id="chars">0</span> characters)</small></p>
+    </section>
+
+    <section class="card" aria-labelledby="word-title">
+      <h2 id="word-title">One word, many spellings</h2>
+      <p class="sub">Tap any word in the Telugu line to see how people spell it.</p>
+      <div id="inspector" class="inspector"><p class="empty">No word selected yet.</p></div>
+    </section>
+  </div>
+
+  <section class="card how" aria-labelledby="how-title">
+    <h2 id="how-title">What is happening</h2>
+    <ol>
+      <li><strong>Every spelling points at a Telugu word.</strong> 200,000 spellings from public
+        comments, each used by at least three different writers, are mapped once to the Telugu word
+        behind them.</li>
+      <li><strong>Variants are not errors.</strong> Spellings that share a Telugu word are one word;
+        the strip shows three different words, never three spellings of one.</li>
+      <li><strong>Your habits carry to new words.</strong> If you write <code>ledhu</code>, you will
+        probably write <code>bagundhi</code>, so that is the form offered, before you have ever typed it.</li>
+      <li><strong>All of it runs here.</strong> No server, no model download, no keystroke leaves
+        your browser.</li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  <p>Built on the Nannaya romanization standard (ICON 2026). Research demo; suggestions come from
+    public comment text and can be wrong.</p>
+  <p>© 2026 Abhilash Bokka. The vocabulary and its Telugu mappings on this site are provided for
+    using this page only and may not be copied, extracted or reused.</p>
+</footer>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

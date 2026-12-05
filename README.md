@@ -9,5 +9,13 @@ Nothing you type leaves your device. What the page learns about your
 spelling stays in your browser's local storage and can be cleared from
 the page.
 
-This repository holds the published site only. The word list is packed
-and is not licensed for reuse.
+## Licence
+
+The page and engine source (`index.html`, `style.css`, `app.js`,
+`engine.js`, `logo.svg`) are released for noncommercial use under the
+PolyForm Noncommercial License 1.0.0; see `LICENSE.md`.
+
+Required Notice: Copyright Abhilash Bokka (https://github.com/abhilashbokka/nannaya-keyboard)
+
+The vocabulary files in `data/` are published only as part of this page
+and are not licensed for reuse.

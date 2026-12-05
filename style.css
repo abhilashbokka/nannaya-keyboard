@@ -127,4 +127,5 @@ footer { color: var(--muted); font-size: .85rem; padding-bottom: 2.5rem; }
 .logo-bg { fill: var(--card); stroke: var(--line); }
 .logo-te { fill: var(--accent); }
 .logo-en { fill: var(--ink); }
+.logo-ghost { opacity: .16; }
 .logo-line { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 2 3; }
